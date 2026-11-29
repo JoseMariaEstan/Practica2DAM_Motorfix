@@ -5,6 +5,8 @@
 const urlUsuario = "../backend/modelo/SW/sw.usuario.php";
 const urlVehiculo = "../backend/modelo/SW/sw.vehiculo.php";
 const urlCita = "../backend/modelo/SW/sw.cita.php";
+const urlManoObra = "../backend/modelo/SW/sw.manoObra.php";
+const urlRepuesto = "../backend/modelo/SW/sw.repuesto.php";
 
 //El boton de cerrar sesion esta en el menu de todas las paginas del area de cliente
 const buttonCerrarSesion = document.getElementById("cerrarSesion");

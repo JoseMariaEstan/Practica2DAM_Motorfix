@@ -1,0 +1,18 @@
+/* =====================================================================
+   MIS TRABAJOS (mecanico.html)
+   Se carga después de index.css, areaCliente.css y cita.css
+   ===================================================================== */
+
+/* Cada formulario tiene su propio mensaje, para que se vea junto al botón que se ha pulsado.
+   Mismo aspecto que el #mensaje de index.css */
+.areaCliente .mensaje {
+    min-height: 20px; /* reserva el hueco para que el formulario no "salte" al aparecer */
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* El total del trabajo, separado de la tabla */
+.areaCliente #totalTrabajo {
+    margin-top: 12px;
+}
