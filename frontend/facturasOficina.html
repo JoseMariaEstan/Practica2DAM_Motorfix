@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorFix - Facturas</title>
+    <!-- Primero el CSS comun, despues el del area de cliente y por ultimo el de la pagina -->
+    <link rel="stylesheet" href="CSS/index.css">
+    <link rel="stylesheet" href="CSS/areaCliente.css">
+    <link rel="stylesheet" href="CSS/cita.css">
+    <link rel="stylesheet" href="CSS/factura.css">
+    <script src="JS/index.js" defer></script>
+    <script src="JS/facturasOficina.js" defer></script>
+        <!--defer -> para que se ejecute después de que se cargue completamente el HTML-->
+</head>
+<!-- misma clase areaCliente que oficina.html para tener el mismo menu y tarjetas -->
+<body class="areaCliente">
+    <div class="contenedor">
+        <!-- Menú lateral -->
+        <aside class="menuLateral">
+            <div class="cajaLogo">
+                <p class="logo">MotorFix</p>
+            </div>
+            <nav class="menu">
+                <p class="tituloMenu">OFICINA</p>
+                <a class="item_nav" href="oficina.html">Citas</a>
+                <a class="item_nav seleccionado" href="facturasOficina.html">Facturas</a>
+            </nav>
+        </aside>
+
+        <main class="zonaPrincipal">
+            <!-- Barra superior -->
+            <header class="barraSuperior">
+                <p class="tituloPagina">Facturación</p>
+                <div class="datosSesion">
+                    <p class="nombreUsuario" id="nombreUsuario"></p>
+                    <span class="etiqueta">Oficina</span>
+                    <button class="botonBlanco" id="cerrarSesion">Cerrar sesión</button>
+                </div>
+            </header>
+
+            <div class="contenido">
+                <section class="saludo">
+                    <h1>Facturación</h1>
+                    <p>Genera la factura de las reparaciones terminadas y marca las que ya se han pagado.</p>
+                </section>
+
+                <section class="bloqueTablas">
+                    <!-- generar la factura de una cita que el mecanico ya ha finalizado -->
+                    <article class="tarjeta">
+                        <h2>Generar factura</h2>
+                        <form>
+                            <div>
+                                <label for="citaFacturar">Cita finalizada</label>
+                                <select id="citaFacturar">
+                                    <option value="">Cargando citas...</option>
+                                </select>
+                                <small>Solo salen las citas que el mecánico ha finalizado</small>
+                            </div>
+
+                            <p class="mensaje" id="mensajeFacturar"></p>
+
+                            <div class="botonesFormulario">
+                                <button type="button" class="botonNaranja" id="facturar">Facturar</button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <!-- tabla con todas las facturas (se rellena en facturasOficina.js) -->
+                    <article class="tarjeta">
+                        <h2>Todas las facturas</h2>
+                        <div class="cajaTabla">
+                            <table class="tablaDatos">
+                                <thead>
+                                    <tr>
+                                        <th>Número</th>
+                                        <th>Fecha</th>
+                                        <th>Vehículo</th>
+                                        <th>Total</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaFacturasOficina">
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- ver el desglose o marcar como pagada -->
+                    <article class="tarjeta">
+                        <h2>Ver o cobrar una factura</h2>
+                        <form>
+                            <div>
+                                <label for="facturaGestionar">Factura</label>
+                                <select id="facturaGestionar">
+                                    <option value="">Cargando facturas...</option>
+                                </select>
+                            </div>
+
+                            <p class="mensaje" id="mensajeFactura"></p>
+
+                            <div class="botonesFormulario">
+                                <button type="button" class="botonBlanco" id="verFacturaOficina">Ver factura</button>
+                                <button type="button" class="botonNaranja" id="marcarPagada">Marcar como pagada</button>
+                            </div>
+                        </form>
+
+                        <!-- aqui sale el desglose -->
+                        <div class="detalleFactura" id="detalleFactura"></div>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

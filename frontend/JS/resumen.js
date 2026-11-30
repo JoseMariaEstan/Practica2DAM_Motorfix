@@ -4,6 +4,7 @@
 //Nada mas cargar se rellenan las tarjetas con los datos reales
 resumenVehiculos();
 resumenCitas();
+resumenFactura();
 
 //Tarjeta "Mis vehiculos": cuantos tiene y cuales son
 function resumenVehiculos() {
@@ -89,6 +90,37 @@ function resumenCitas() {
                 document.getElementById("proximaVehiculo").textContent = proxima.matricula + " - " + proxima.marca + " " + proxima.modelo;
                 document.getElementById("proximaMotivo").textContent = proxima.motivo;
             }
+        }
+    })
+    .catch(function (error) {
+        console.error(error);
+    });
+}
+
+//Tarjeta "Ultima factura"
+//misFacturas ya viene ordenado de la mas nueva a la mas vieja, asi que cojo la primera
+function resumenFactura() {
+    let request = {};
+    request.action = "misFacturas";
+    request.data = [];
+
+    fetch(urlFactura, {
+        method: "POST",
+        body: JSON.stringify(request),
+        headers: {
+            "Content-Type": "application/json",
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+
+        //si no tiene ninguna se queda el texto que ya hay en el html
+        if (data.success && data.data.length > 0) {
+            const ultima = data.data[0];
+            document.getElementById("ultimaTotal").textContent = formatearEuros(ultima.total);
+            document.getElementById("ultimaNumero").textContent = ultima.numero + " - " + textoEstadoFactura(ultima.estado);
+            document.getElementById("ultimaVehiculo").textContent = ultima.matricula + " - " + ultima.marca + " " + ultima.modelo;
         }
     })
     .catch(function (error) {
