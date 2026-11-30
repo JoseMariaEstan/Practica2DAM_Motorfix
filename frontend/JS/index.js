@@ -7,6 +7,7 @@ const urlVehiculo = "../backend/modelo/SW/sw.vehiculo.php";
 const urlCita = "../backend/modelo/SW/sw.cita.php";
 const urlManoObra = "../backend/modelo/SW/sw.manoObra.php";
 const urlRepuesto = "../backend/modelo/SW/sw.repuesto.php";
+const urlFactura = "../backend/modelo/SW/sw.factura.php";
 
 //El boton de cerrar sesion esta en el menu de todas las paginas del area de cliente
 const buttonCerrarSesion = document.getElementById("cerrarSesion");
@@ -118,6 +119,87 @@ function formatearFecha(fecha) {
     return dia + "/" + mes + "/" + anio + " " + hora;
 }
 
+//los importes llegan como texto "123.4", con esto salen como "123.40 €"
+//toFixed(2) deja siempre 2 decimales. lo uso en las facturas y en el resumen
+function formatearEuros(importe) {
+    return Number(importe).toFixed(2) + " €";
+}
+
+//igual que textoEstado pero para el estado de la factura
+function textoEstadoFactura(estado) {
+    if (estado == "pendiente") {
+        return "Pendiente de pago";
+    }
+    if (estado == "pagada") {
+        return "Pagada";
+    }
+    if (estado == "anulada") {
+        return "Anulada";
+    }
+    return estado;
+}
+
+//Monta el html del desglose de una factura (lo que devuelve detalleFactura)
+//esta aqui pq lo usan Mis facturas del cliente y las facturas de oficina, asi no lo repito
+function htmlDetalleFactura(detalle) {
+    const factura = detalle.factura;
+    const horas = detalle.horas;
+    const repuestos = detalle.repuestos;
+
+    let html = "<h3>Factura " + factura.numero + "</h3>" +
+        '<p class="textoGris">Emitida el ' + formatearFecha(factura.fecha_emision) + "</p>" +
+        '<span class="etiqueta">' + textoEstadoFactura(factura.estado) + "</span>";
+
+    //tabla de mano de obra
+    html = html + "<h4>Mano de obra</h4>" +
+        '<div class="cajaTabla"><table class="tablaDatos"><thead><tr>' +
+        "<th>Trabajo</th><th>Horas</th><th>Precio/hora</th><th>Importe</th>" +
+        "</tr></thead><tbody>";
+    for (let i = 0; i < horas.length; i++) {
+        const linea = horas[i];
+        html = html + "<tr>" +
+            '<td class="celdaMotivo">' + linea.descripcion + "</td>" +
+            "<td>" + linea.horas + "</td>" +
+            "<td>" + formatearEuros(linea.precio_hora) + "</td>" +
+            "<td>" + formatearEuros(linea.horas * linea.precio_hora) + "</td>" +
+            "</tr>";
+    }
+    if (horas.length == 0) {
+        html = html + '<tr><td colspan="4">Sin mano de obra</td></tr>';
+    }
+    html = html + "</tbody></table></div>";
+
+    //tabla de repuestos, igual que la de arriba
+    html = html + "<h4>Repuestos</h4>" +
+        '<div class="cajaTabla"><table class="tablaDatos"><thead><tr>' +
+        "<th>Pieza</th><th>Cantidad</th><th>Precio</th><th>Importe</th>" +
+        "</tr></thead><tbody>";
+    for (let i = 0; i < repuestos.length; i++) {
+        const linea = repuestos[i];
+        html = html + "<tr>" +
+            '<td class="celdaMotivo">' + linea.descripcion + "</td>" +
+            "<td>" + linea.cantidad + "</td>" +
+            "<td>" + formatearEuros(linea.precio_unitario) + "</td>" +
+            "<td>" + formatearEuros(linea.cantidad * linea.precio_unitario) + "</td>" +
+            "</tr>";
+    }
+    if (repuestos.length == 0) {
+        html = html + '<tr><td colspan="4">Sin repuestos</td></tr>';
+    }
+    html = html + "</tbody></table></div>";
+
+    //los totales los cojo de la factura (los calcula el servidor), no los sumo aqui
+    html = html + '<div class="totalesFactura">' +
+        "<p>Mano de obra: " + formatearEuros(factura.total_mano_obra) + "</p>" +
+        "<p>Repuestos: " + formatearEuros(factura.total_repuestos) + "</p>" +
+        "<p>Subtotal: " + formatearEuros(factura.subtotal) + "</p>" +
+        "<p>IVA (" + Number(factura.iva_porcentaje) + "%): " + formatearEuros(factura.iva_importe) + "</p>" +
+        '<p class="totalFinal">Total: ' + formatearEuros(factura.total) + "</p>" +
+        "</div>";
+
+    return html;
+}
+
 /* Respuesta
 {
     data: [{}, {}],
@@ -128,7 +210,8 @@ function formatearFecha(fecha) {
 
 // Envío
 {
-    action: login/registro/sesion/logout/pedirCita/misCitas/cancelarCita/misVehiculos/insertVehiculo/updateVehiculo/deleteVehiculo,
+    action: login/registro/sesion/logout/pedirCita/misCitas/cancelarCita/misVehiculos/insertVehiculo/updateVehiculo/deleteVehiculo/
+            generarFactura/facturasOficina/marcarPagada/misFacturas/detalleFactura,
     data: [{}],
     filters: {},
     page: ,

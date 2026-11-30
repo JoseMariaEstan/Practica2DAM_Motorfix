@@ -1,0 +1,44 @@
+/* =====================================================================
+   FACTURAS (facturas.html y facturasOficina.html)
+   va despues de index.css, areaCliente.css y cita.css
+   ===================================================================== */
+
+/* el desglose ocupa todo el ancho de la tarjeta */
+.areaCliente .detalleFactura {
+    width: 100%;
+}
+
+/* separacion entre el titulo, las tablas y los totales */
+.areaCliente .detalleFactura h3 {
+    margin-top: 24px;
+}
+
+.areaCliente .detalleFactura h4 {
+    margin: 20px 0 8px;
+}
+
+/* los totales a la derecha, como en una factura de verdad */
+.areaCliente .totalesFactura {
+    margin-top: 16px;
+    text-align: right;
+}
+
+.areaCliente .totalesFactura p {
+    margin: 4px 0;
+}
+
+/* el total final mas grande y en naranja */
+.areaCliente .totalesFactura .totalFinal {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #F26B1D;
+}
+
+/* en oficina hay dos formularios y cada uno tiene su mensaje (copiado de mecanico.css) */
+.areaCliente .mensaje {
+    min-height: 20px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
